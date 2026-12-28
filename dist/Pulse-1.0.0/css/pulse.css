@@ -1,0 +1,158 @@
+:root {
+    --host-background: #1c1c1c;
+    --dock-edge: rgba(255, 255, 255, 0.20);
+    --badge-edge: rgba(255, 255, 255, 0.30);
+    --text: #f5f5f7;
+    --label: rgba(245, 245, 247, 0.72);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+body {
+    display: flex;
+    padding: clamp(5px, 1.5vw, 10px);
+    background: var(--host-background);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+}
+
+.pulse-dock {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(5px, 1.6vw, 10px);
+    padding: clamp(5px, 1.35vw, 9px);
+    border: 1px solid var(--dock-edge);
+    border-radius: clamp(16px, 4vw, 30px);
+    background:
+        radial-gradient(120% 180% at 50% -100%, rgba(255, 255, 255, 0.12), transparent 68%),
+        linear-gradient(180deg, rgba(17, 17, 18, 0.97), rgba(8, 8, 9, 0.98));
+    box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.metric {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(4px, 1.1vw, 9px);
+    overflow: hidden;
+    border: 1px solid var(--badge-edge);
+    border-radius: clamp(12px, 2.8vw, 22px);
+    background:
+        radial-gradient(110% 130% at 12% -18%, rgba(255, 255, 255, 0.20), transparent 56%),
+        linear-gradient(145deg, rgba(55, 55, 58, 0.93), rgba(20, 20, 22, 0.96) 62%, rgba(13, 13, 14, 0.98));
+    box-shadow:
+        0 8px 18px rgba(0, 0, 0, 0.30),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.metric::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 8%;
+    width: 64%;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.72), transparent);
+    opacity: 0.74;
+}
+
+.metric-reading {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(4px, 1.2vw, 10px);
+    white-space: nowrap;
+}
+
+.metric-icon {
+    width: clamp(18px, min(4.2vw, 6.2vh), 34px);
+    height: clamp(18px, min(4.2vw, 6.2vh), 34px);
+    flex: 0 0 auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.34));
+}
+
+.metric-value {
+    min-width: 0;
+    color: var(--text);
+    font-size: clamp(20px, min(6.4vw, 8.2vh), 48px);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.065em;
+    line-height: 0.92;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.34);
+}
+
+.metric-unit {
+    margin-left: 0.06em;
+    font-size: 0.61em;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+}
+
+.metric-label {
+    margin-top: clamp(3px, min(1.2vw, 1.5vh), 8px);
+    color: var(--label);
+    font-size: clamp(8px, min(2.2vw, 2.6vh), 15px);
+    font-weight: 600;
+    letter-spacing: 0.055em;
+    line-height: 1;
+}
+
+.metric.is-unavailable .metric-unit {
+    display: none;
+}
+
+.metric.is-unavailable .metric-value,
+.metric.is-unavailable .metric-icon {
+    color: rgba(245, 245, 247, 0.52);
+}
+
+@media (max-height: 82px) {
+    body {
+        padding: 3px;
+    }
+
+    .pulse-dock {
+        gap: 4px;
+        padding: 4px;
+        border-radius: 13px;
+    }
+
+    .metric {
+        padding: 2px;
+        border-radius: 10px;
+    }
+
+    .metric-label {
+        margin-top: 2px;
+    }
+}
