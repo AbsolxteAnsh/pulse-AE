@@ -41,7 +41,7 @@ Run `install-dev.ps1` to create a directory junction from the Adobe CEP extensio
 
 ## Credits
 
-Created by Leylin.
+Created by Ansh.
 
-- Discord: `leylinnnn`
-- Telegram: `leylinvfx`
+- Discord: `absolxteansh`
+- Telegram: `Ansh srivastav`
